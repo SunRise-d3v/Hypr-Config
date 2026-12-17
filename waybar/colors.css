@@ -1,0 +1,16 @@
+/* Палитра: тёплая тёмная, читается и на дневных, и на ночных обоях */
+@define-color background #16161D;
+@define-color foreground #DCD7BA;
+@define-color foreground-dark #A6A69C;
+@define-color black #0F0F14;
+@define-color overlay #2A2A37;
+@define-color power #E46876;
+
+/* Акценты для категорий */
+@define-color blue #7FB4CA;
+@define-color gold #DCA561;
+@define-color green #98BB6C;
+@define-color teal #7AA89F;
+@define-color purple #957FB8;
+@define-color orange #FFA066;
+@define-color red #E46876;

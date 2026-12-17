@@ -1,0 +1,79 @@
+{
+	"position": "top",
+	"output": "HDMI-A-1",
+	"margin-left": 0,
+	"margin-right": 0,
+	"modules-left": ["hyprland/workspaces", "hyprland/window"],
+	"modules-center": ["clock"],
+	"modules-right": ["privacy", "hyprland/language", "pulseaudio", "group/hardware"],
+
+	"hyprland/window": {
+		"format": "{initialTitle}",
+		"max-length": 35,
+		"rewrite": {
+			"": "Hyprland",
+			"kitty": "Terminal",
+			"Dolphin(.*)": "Dolphin",
+			"(.*)Mozilla Firefox": "Firefox"
+		},
+		"separate-outputs": false
+	},
+
+	"hyprland/language": {
+		"format": "{}",
+		"format-en": "EN",
+		"format-ru": "RU"
+	},
+
+	"hyprland/workspaces": {
+		"sort-by-number": true,
+		"persistent-workspaces": {
+			"1": "1",
+			"2": "2",
+			"3": "3",
+			"4": "4",
+			"5": "5"
+		}
+	},
+
+	"clock": {
+		"format": "\uf073 {0:L%a %d %b} | \uf017 {0:%H:%M}",
+		"tooltip-format": "<big>{0:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+	},
+
+	"group/hardware": {
+		"modules": ["cpu", "memory", "disk"],
+		"orientation": "horizontal"
+	},
+
+	"cpu": {
+		"format": "\uf2db {usage}%",
+		"interval": 2
+	},
+
+	"memory": {
+		"format": "\uefc5 {used:.1f}G",
+		"tooltip-format": "{used:.1f} / {total:.1f} GiB ({percentage}%)",
+		"interval": 2
+	},
+
+	"disk": {
+		"paths": ["/"],
+		"unit": "GB",
+		"format": "\udb81\udc8b {specific_free:.0f}G",
+		"tooltip-format": "Свободно {specific_free:.0f} GB из {specific_total:.0f} GB",
+		"interval": 30
+	},
+
+	"pulseaudio": {
+		"format": "{icon} {volume}%",
+		"format-muted": "\uf026 mute",
+		"format-icons": {
+			"default": ["\uf026", "\uf027", "\uf028"]
+		},
+		"scroll-step": 2,
+		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"on-click-right": "pavucontrol",
+		"ignored-sinks": ["Easy Effects Sink"]
+	}
+}

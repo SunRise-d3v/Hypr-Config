@@ -1,0 +1,155 @@
+@import 'colors.css';
+
+* {
+	font-family: "JetBrainsMono Nerd Font", "JetBrains Mono NerdFont", "Symbols Nerd Font", monospace;
+	font-size: 13px;
+	font-weight: 500;
+	min-height: 0;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+/* ---------- Сама панель ---------- */
+
+window#waybar {
+	background-color: rgba(14, 14, 19, 0.72);
+	color: @foreground;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+window#waybar > box {
+	padding: 0 6px;
+}
+
+window#waybar.hidden {
+	opacity: 0.2;
+}
+
+tooltip {
+	background-color: rgba(14, 14, 19, 0.95);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 8px;
+}
+
+tooltip label {
+	color: @foreground;
+}
+
+/* ---------- Общая «плашка» категории ---------- */
+
+#workspaces,
+#window,
+#clock,
+#privacy,
+#language,
+#pulseaudio,
+#hardware {
+	margin: 2px 3px;
+	padding: 0 10px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	color: @foreground;
+}
+
+/* ---------- Рабочие столы (синий) ---------- */
+
+#workspaces {
+	padding: 0 2px;
+	background-color: alpha(@blue, 0.10);
+	border-color: alpha(@blue, 0.45);
+}
+
+#workspaces button {
+	padding: 0 8px;
+	margin: 1px 1px;
+	color: @foreground-dark;
+	background: transparent;
+	border: none;
+	border-radius: 6px;
+}
+
+#workspaces button:hover {
+	background: alpha(@blue, 0.20);
+	color: @foreground;
+}
+
+#workspaces button.active {
+	background: alpha(@blue, 0.30);
+	color: @blue;
+	font-weight: 700;
+}
+
+/* ---------- Название окна (нейтральный светлый) ---------- */
+
+#window {
+	color: @foreground;
+	background-color: alpha(@foreground, 0.06);
+	border-color: alpha(@foreground, 0.25);
+}
+
+/* ---------- Часы (золотой) ---------- */
+
+#clock {
+	color: @gold;
+	background-color: alpha(@gold, 0.10);
+	border-color: alpha(@gold, 0.45);
+}
+
+/* ---------- Индикатор приватности (красный, виден только при записи) ---------- */
+
+#privacy {
+	color: @red;
+	background-color: alpha(@red, 0.10);
+	border-color: alpha(@red, 0.45);
+}
+
+/* ---------- Раскладка (фиолетовый) ---------- */
+
+#language {
+	color: @purple;
+	background-color: alpha(@purple, 0.10);
+	border-color: alpha(@purple, 0.45);
+}
+
+/* ---------- Звук (бирюзовый) ---------- */
+
+#pulseaudio {
+	color: @teal;
+	background-color: alpha(@teal, 0.10);
+	border-color: alpha(@teal, 0.45);
+}
+
+#pulseaudio.muted {
+	color: @foreground-dark;
+	background-color: alpha(@foreground-dark, 0.08);
+	border-color: alpha(@foreground-dark, 0.30);
+}
+
+/* ---------- Железо: CPU, RAM, диск (зелёный) ---------- */
+
+#hardware {
+	padding: 0 4px;
+	color: @green;
+	background-color: alpha(@green, 0.10);
+	border-color: alpha(@green, 0.45);
+}
+
+#cpu,
+#memory,
+#disk,
+#temperature {
+	padding: 0 8px;
+	color: @green;
+}
+
+#memory,
+#disk,
+#temperature {
+	border-left: 1px solid alpha(@green, 0.25);
+}
+
+#temperature.critical {
+	color: @red;
+}
