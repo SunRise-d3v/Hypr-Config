@@ -1,64 +1,64 @@
-# Hyprland dotfiles
+# Hyprland Dotfiles
 
-Моя конфигурация Wayland-окружения: Hyprland (конфиг на Lua), Waybar, Kitty, Fuzzel, экран блокировки, смена обоев и курсора по времени суток.
+My Wayland desktop environment configuration: Hyprland (Lua-based configuration), Waybar, Kitty, Fuzzel, a lock screen, and automatic wallpaper and cursor switching based on the time of day.
 
-## Что внутри
+## What's Included
 
-| Компонент | Файлы | Что делает |
+| Component | Files | Description |
 |---|---|---|
-| Hyprland | `hyprland.lua` | Композитор: layout `scrolling`, 5 рабочих столов, блюр и прозрачность, бинды |
-| Waybar | `config.jsonc`, `style.css`, `colors.css` | Верхняя панель с цветными «плашками» по категориям |
-| Kitty | `kitty.conf`, `current-theme.conf` | Терминал с темой 1984 Dark, прозрачностью и фоновой картинкой |
-| Fuzzel | `fuzzel.ini` | Запуск приложений (`SUPER + Space`) |
-| Hypridle | `hypridle.conf` | Блокировка через 30 минут, выключение экрана через 33 |
-| Hyprlock | `hyprlock.conf` | Экран блокировки: gif-фон, время, дата, поле пароля |
-| Hyprsunset | `hyprsunset.conf` | Ночной режим: 6000K днём, 4500K с 21:00 |
-| Скрипты | `wallpapper.sh`, `workspace5.sh`, `cycle-ws.sh` | Обои/курсор по времени, автозапуск программ, переключение столов |
+| Hyprland | `hyprland.lua` | Compositor: `scrolling` layout, 5 workspaces, blur and transparency, keybindings |
+| Waybar | `config.jsonc`, `style.css`, `colors.css` | Top panel with color-coded category modules |
+| Kitty | `kitty.conf`, `current-theme.conf` | Terminal with the 1984 Dark theme, transparency, and a background image |
+| Fuzzel | `fuzzel.ini` | Application launcher (`SUPER + Space`) |
+| Hypridle | `hypridle.conf` | Locks the screen after 30 minutes and turns off the display after 33 minutes |
+| Hyprlock | `hyprlock.conf` | Lock screen with an animated GIF background, time, date, and password field |
+| Hyprsunset | `hyprsunset.conf` | Night mode: 6000K during the day, 4500K starting at 21:00 |
+| Scripts | `wallpapper.sh`, `workspace5.sh`, `cycle-ws.sh` | Wallpaper and cursor switching, application autostart, and workspace cycling |
 
-## Особенности
+## Features
 
-- **Монитор:** `HDMI-A-1`, 1920x1080 @ 100 Гц, VRR включён.
-- **Внешний вид:** без рамок, отступы 2 px, скругление 10, прозрачность окон 0.85 / 0.66, блюр.
-- **Раскладка:** `us,ru`, переключение `Alt + Shift`.
-- **Рабочие столы:** 1-5 в Waybar, на 5-м столе layout `dwindle`. При старте на нём запускаются Neovim, терминал и Firefox.
-- **День/ночь:** с 07:00 до 21:00 дневные обои и курсор `Bibata-Modern-Ice`, в остальное время ночные и `Bibata-Modern-Classic`.
-- **Палитра Waybar** (`colors.css`): тёплая тёмная, фон `#16161D`, текст `#DCD7BA`. Акценты: рабочие столы синий, часы золотой, звук бирюзовый, раскладка фиолетовый, железо зелёный.
-- **Waybar:** слева рабочие столы и название окна, по центру часы, справа приватность, раскладка, звук, CPU/RAM/диск.
+- **Monitor:** `HDMI-A-1`, 1920x1080 @ 100 Hz, VRR enabled.
+- **Appearance:** Borderless windows, 2 px gaps, 10 px rounding, window opacity of 0.85 / 0.66, blur enabled.
+- **Keyboard layout:** `us,ru`, switched with `Alt + Shift`.
+- **Workspaces:** Workspaces 1–5 displayed in Waybar. Workspace 5 uses the `dwindle` layout. Neovim, a terminal, and Firefox are launched automatically on startup.
+- **Day/Night cycle:** From 07:00 to 21:00, daytime wallpapers and the `Bibata-Modern-Ice` cursor are used. During the rest of the day, nighttime wallpapers and the `Bibata-Modern-Classic` cursor are applied.
+- **Waybar color scheme** (`colors.css`): Warm dark palette with `#16161D` background and `#DCD7BA` text. Accent colors: blue for workspaces, gold for the clock, turquoise for audio, purple for keyboard layout, and green for system resources.
+- **Waybar layout:** Workspaces and window title on the left, clock in the center, and privacy indicators, keyboard layout, audio, CPU, RAM, and disk usage on the right.
 
-## Основные бинды
+## Keybindings
 
-`SUPER` = главный модификатор.
+`SUPER` = main modifier key.
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `SUPER + Return` | Терминал (kitty) |
-| `SUPER + Space` | Меню приложений (fuzzel) |
+| `SUPER + Return` | Open terminal (Kitty) |
+| `SUPER + Space` | Open application launcher (Fuzzel) |
 | `SUPER + E` / `F` / `T` / `O` | Dolphin / Firefox / Telegram / OBS |
-| `SUPER + V` | Neovim в терминале |
-| `SUPER + F1` | Открыть `hyprland.lua` в nano |
-| `SUPER + Q` | Закрыть окно |
-| `SUPER + M` | Выход из сессии |
-| `SUPER + Shift + F` | Полный экран |
-| `SUPER + стрелки` | Фокус между окнами |
-| `SUPER + J` / `P` | Ширина колонки / promote (scrolling layout) |
-| `SUPER + Tab` / `Shift + Tab` | Следующий / предыдущий стол (1-5 по кругу) |
-| `SUPER + 1-0` | Перейти на стол |
-| `SUPER + Shift + 1-0` | Переместить окно на стол |
-| `SUPER + S` / `Shift + S` | Показать special-стол `magic` / отправить окно в него |
-| `SUPER + ЛКМ` / `ПКМ` | Перетаскивание / изменение размера окна |
-| Мультимедиа-клавиши | Управление плеером через `playerctl` |
+| `SUPER + V` | Open Neovim in the terminal |
+| `SUPER + F1` | Open `hyprland.lua` in Nano |
+| `SUPER + Q` | Close active window |
+| `SUPER + M` | Exit the session |
+| `SUPER + Shift + F` | Toggle fullscreen |
+| `SUPER + Arrow Keys` | Move focus between windows |
+| `SUPER + J` / `P` | Adjust column width / promote window (scrolling layout) |
+| `SUPER + Tab` / `Shift + Tab` | Cycle through workspaces 1–5 |
+| `SUPER + 1-0` | Switch to a workspace |
+| `SUPER + Shift + 1-0` | Move the active window to a workspace |
+| `SUPER + S` / `Shift + S` | Show the `magic` special workspace / move a window to it |
+| `SUPER + Left Click` / `Right Click` | Move / resize windows |
+| Media keys | Control media playback via `playerctl` |
 
-## Зависимости
+## Dependencies
 
 - `hyprland`, `waybar`, `kitty`, `fuzzel`, `hypridle`, `hyprlock`, `hyprsunset`, `awww`
 - `playerctl`, `wireplumber` (`wpctl`), `pavucontrol`
 - `dolphin`, `firefox`, `telegram`, `obs`, `neovim`
-- Шрифты и темы: JetBrains Mono Nerd Font, Papirus, Bibata Cursor
-- Необязательно: `hyprshutdown` (корректное завершение сессии)
+- Fonts and themes: JetBrains Mono Nerd Font, Papirus, Bibata Cursor
+- Optional: `hyprshutdown` (for proper session shutdown)
 
-## Установка
+## Installation
 
-Пути ниже стандартные, при необходимости поправь под себя. Скрипты и конфиги, на которые ссылается `hyprland.lua`, лежат в `~/.config/hypr`.
+The paths below follow the standard directory structure. Adjust them if necessary. All scripts and configuration files referenced by `hyprland.lua` should be placed in `~/.config/hypr`.
 
 ```bash
 cp hyprland.lua hypridle.conf hyprlock.conf hyprsunset.conf ~/.config/hypr/
@@ -71,4 +71,8 @@ cp kitty.conf current-theme.conf ~/.config/kitty/
 cp fuzzel.ini ~/.config/fuzzel/
 ```
 
-Для обоев и фона терминала нужны файлы в `~/mysys/`: `totoro-day.gif`, `totoro-night.gif`, `lock-screen.gif`.
+The wallpaper and terminal background files must be placed in `~/mysys/`:
+
+- `totoro-day.gif`
+- `totoro-night.gif`
+- `lock-screen.gif`
